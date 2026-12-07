@@ -5,19 +5,19 @@ A Gradio app that sends coding prompts to **Qwen2.5-Coder 1.5B** through Ollama 
 - Ollama model tag: `qwen2.5-coder:1.5b`
 - Model download: about 986 MB ([Ollama model page](https://ollama.com/library/qwen2.5-coder:1.5b))
 
-## Run on Windows
+## Run in VS Code on Windows
 
-1. Install [Python 3.12](https://www.python.org/downloads/windows/) and [Ollama for Windows](https://ollama.com/download/windows). Open Ollama from the Start menu and leave it running.
-2. Open PowerShell in the project folder. Download the model and run the app.
+1. Install [Python 3.12](https://www.python.org/downloads/windows/), [Ollama for Windows](https://ollama.com/download/windows), and the [Python extension for VS Code](https://marketplace.visualstudio.com/items?itemName=ms-python.python). Open Ollama from the Start menu and leave it running.
+2. Clone this repository and open its folder in VS Code. In VS Code, select **Terminal → New Terminal** and run these PowerShell commands once.
 
    ```powershell
    ollama pull qwen2.5-coder:1.5b
    py -3.12 -m venv .venv
    .\.venv\Scripts\python.exe -m pip install -r requirements.txt
-   .\.venv\Scripts\python.exe app\main.py
    ```
 
-3. Open [http://127.0.0.1:7860](http://127.0.0.1:7860) in your browser, or use the local URL printed in PowerShell. Click **Use example**, then **Generate code**. The first response can take longer while Ollama loads the model.
+3. In **Run and Debug**, select **Run Local Coding Assistant** and press **F5**. To start it from the terminal, run `.\.venv\Scripts\python.exe app\main.py`.
+4. Open [http://127.0.0.1:7860](http://127.0.0.1:7860) in your browser, or use the local URL printed in the terminal. Click **Use example**, then **Generate code**. The first response can take longer while Ollama loads the model.
 
 If you store models on a roomier drive, set the Windows user variable `OLLAMA_MODELS` to that folder and restart Ollama before pulling the model. [Ollama Windows instructions](https://docs.ollama.com/windows#changing-model-location)
 
