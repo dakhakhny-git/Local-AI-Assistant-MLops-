@@ -1,14 +1,12 @@
 # Local Coding Assistant
 
-A Gradio app that sends coding prompts to **Qwen2.5-Coder 1.5B** through Ollama on your computer. The prompt and generated code appear side by side. Once the model and Python packages are installed, generation works offline.
+Type a coding question and the app shows you code. It uses Gradio and runs `qwen2.5-coder:1.5b` on your computer with Ollama. After setup, it works without internet.
 
-- Ollama model tag: `qwen2.5-coder:1.5b`
-- Model download: about 986 MB ([Ollama model page](https://ollama.com/library/qwen2.5-coder:1.5b))
+## Set up on Windows
 
-## Run in VS Code on Windows
-
-1. Install [Python 3.12](https://www.python.org/downloads/windows/), [Ollama for Windows](https://ollama.com/download/windows), and the [Python extension for VS Code](https://marketplace.visualstudio.com/items?itemName=ms-python.python). Open Ollama from the Start menu and leave it running.
-2. Clone this repository and open its folder in VS Code. In VS Code, select **Terminal → New Terminal** and run these PowerShell commands once.
+1. Install [Python 3.12](https://www.python.org/downloads/windows/) and [Ollama for Windows](https://ollama.com/download/windows).
+2. Open Ollama from the Start menu and leave it running.
+3. Download or clone this repo. Open PowerShell in the project folder and run these commands once.
 
    ```powershell
    ollama pull qwen2.5-coder:1.5b
@@ -16,13 +14,14 @@ A Gradio app that sends coding prompts to **Qwen2.5-Coder 1.5B** through Ollama 
    .\.venv\Scripts\python.exe -m pip install -r requirements.txt
    ```
 
-3. In **Run and Debug**, select **Run Local Coding Assistant** and press **F5**. To start it from the terminal, run `.\.venv\Scripts\python.exe app\main.py`.
-4. Open [http://127.0.0.1:7860](http://127.0.0.1:7860) in your browser, or use the local URL printed in the terminal. Click **Use example**, then **Generate code**. The first response can take longer while Ollama loads the model.
+## Start the app
 
-If you store models on a roomier drive, set the Windows user variable `OLLAMA_MODELS` to that folder and restart Ollama before pulling the model. [Ollama Windows instructions](https://docs.ollama.com/windows#changing-model-location)
+Run this in PowerShell from the project folder.
 
-## Example prompt
+```powershell
+.\.venv\Scripts\python.exe app\main.py
+```
 
-> Write a Python function named is_palindrome that ignores spaces and capitalization. Include two short usage examples.
+If you use VS Code, install the Python and Python Debugger extensions. Open **Run and Debug**, pick **Run Local Coding Assistant**, and press **F5**.
 
-The result should include a function that returns `True` for `"Never odd or even"` and `False` for `"hello"`. For the lab screenshot, keep the prompt and generated function visible together.
+Open [the app in your browser](http://127.0.0.1:7860). Try typing **Create a simple calculator in Python**, then click **Generate code**. The first answer may take a little longer.
